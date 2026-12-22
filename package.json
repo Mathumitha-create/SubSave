@@ -1,0 +1,12 @@
+{
+  "name": "subsave",
+  "private": true,
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "build": "npm --prefix frontend run build && mvn -f backend/pom.xml package -DskipTests",
+    "test": "mvn -f backend/pom.xml test",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "check:publish": "python3 scripts/security/check-publication.py",
+    "security:install-hooks": "bash scripts/security/install-hooks.sh"
+  }
+}

@@ -1,0 +1,56 @@
+# Dependencies, builds, and generated reports
+node_modules/
+dist/
+target/
+coverage/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.vite/
+.cache/
+test-results/
+playwright-report/
+blob-report/
+
+# Environment files; only the empty example is publishable
+.env
+.env.*
+!.env.example
+.envrc
+
+# Local application data, keys, credentials, and imports
+.local/
+secrets/
+credentials/
+.aws/
+.ssh/
+.codex/
+.agents/
+uploads/
+receipts/
+backups/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+*.bak
+*.log
+*.hprof
+*.jfr
+
+# Editor and OS state
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

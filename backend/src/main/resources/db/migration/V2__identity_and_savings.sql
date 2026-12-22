@@ -1,0 +1,3 @@
+ALTER TABLE users ADD COLUMN email_verified BOOLEAN NOT NULL DEFAULT false;
+CREATE TABLE identity_tokens(token UUID PRIMARY KEY,user_id UUID NOT NULL REFERENCES users ON DELETE CASCADE,purpose TEXT NOT NULL,expires_at TIMESTAMPTZ NOT NULL);
+CREATE TABLE savings_history(id UUID PRIMARY KEY,user_id UUID NOT NULL REFERENCES users ON DELETE CASCADE,subscription_id UUID NOT NULL REFERENCES subscriptions ON DELETE CASCADE,goal_id UUID REFERENCES savings_goals ON DELETE SET NULL,amount NUMERIC(14,2) NOT NULL CHECK(amount>0),savings_date DATE NOT NULL,reason TEXT NOT NULL,UNIQUE(subscription_id,savings_date));

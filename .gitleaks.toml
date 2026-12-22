@@ -1,0 +1,10 @@
+title = "SubSave secret detection"
+[extend]
+useDefault = true
+
+# This exact, non-production test fixture is public by design.
+# Provider tokens and private keys remain detectable everywhere, including tests.
+[[allowlists]]
+description = "Explicit integration-test-only JWT fixture"
+regexTarget = "secret"
+regexes = ['''^integration-test-only-secret-at-least-32-bytes$''']
