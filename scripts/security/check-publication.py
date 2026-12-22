@@ -51,7 +51,7 @@ def unsafe_path(name):
     p = PurePosixPath(name)
     return (
         p.is_absolute() or ".." in p.parts or bool(PRIVATE_PARTS.intersection(p.parts))
-        or (p.name.startswith(".env") and p.name != ".env.example")
+        or p.name.startswith(".env")
         or p.name == ".envrc" or p.suffix.lower() in PRIVATE_SUFFIXES
         or p.name.startswith(("id_rsa", "id_ed25519"))
     )
@@ -129,12 +129,6 @@ def main():
                 continue
             if len(data) > 20 * 1024 * 1024:
                 raise RuntimeError("Large generated/private file needs review: " + name)
-            if PurePosixPath(name).name == ".env.example":
-                for line in data.decode().splitlines():
-                    stripped = line.strip()
-                    if stripped.startswith(("DATABASE_PASSWORD=", "JWT_SECRET=", "SMTP_PASSWORD=", "SMTP_USER=")):
-                        if stripped.split("=", 1)[1].strip():
-                            raise RuntimeError("Secrets in .env.example must stay empty: " + name)
             destination = scratch / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(data)

@@ -1,6 +1,6 @@
 # Security and publication
 
-Secrets and personal data belong in ignored local files or a deployment secret manager. This repository contains application source and empty configuration examples; the development database is not part of the project to upload.
+Secrets and personal data belong in ignored local files or a deployment secret manager. This repository contains application source and configuration documentation; the development database is not part of the project to upload.
 
 ## Before committing
 
@@ -12,13 +12,13 @@ python3 -m unittest discover -s scripts/security -p 'test_*.py'
 
 The local Git hooks check staged blobs before committing and current tracked files plus available Git history before pushing. This catches a staged secret even when the working file has subsequently been cleaned. The scanner uses pinned Gitleaks v8.30.1; the downloaded archive is checksum-verified, and findings are redacted. Linux x64 downloads the scanner into ignored `.local/tools/`; on another platform install Gitleaks or set `GITLEAKS_BIN`.
 
-Publication checks reject environment files other than an empty `.env.example`, private keys, credentials folders, database files/backups, uploads, local state, build outputs, symlinks, and oversized files. Do not bypass those checks or force-add private files. Hooks are local configuration: each clone must run `npm run security:install-hooks`. GitHub CI provides a separate scan after upload; local checks are what catch mistakes before upload. No scanner guarantees that every possible credential format or private document will be recognized.
+Publication checks reject all environment files, including `.env.example`, private keys, credentials folders, database files/backups, uploads, local state, build outputs, symlinks, and oversized files. Do not bypass those checks or force-add private files. Hooks are local configuration: each clone must run `npm run security:install-hooks`. GitHub CI provides a separate scan after upload; local checks are what catch mistakes before upload. No scanner guarantees that every possible credential format or private document will be recognized.
 
 The exact integration-test JWT fixture is intentionally public and only used with disposable test databases. It has a narrow scanner exemption. Real provider tokens and private keys are still checked in test sources.
 
 ## Files that remain private
 
-- `.env`, `.env.*` other than `.env.example`, and any SMTP/database credentials.
+- `.env`, `.env.*` including `.env.example`, and any SMTP/database credentials.
 - `.local/`, including the persistent PostgreSQL database, generated JWT key, and generated local database password.
 - Private certificates/keys, database exports, uploaded receipts, logs, and reports containing personal information.
 

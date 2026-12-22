@@ -12,10 +12,10 @@ test-results/
 playwright-report/
 blob-report/
 
-# Environment files; only the empty example is publishable
+# Environment files, including the local example, must stay private
 .env
 .env.*
-!.env.example
+.env.example
 .envrc
 
 # Local application data, keys, credentials, and imports

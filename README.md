@@ -13,7 +13,7 @@ npm run security:install-hooks
 npm run check:publish
 ```
 
-The project includes local pre-commit/pre-push secret checks, GitHub CI, and Dependabot configuration. Only `.env.example` is publishable; its credential fields must remain empty. The local database, real environment files, keys, receipts, generated reports, and dependencies are excluded. No GitHub remote or automatic upload is configured.
+The project includes local pre-commit/pre-push secret checks, GitHub CI, and Dependabot configuration. All environment files, including `.env.example`, stay local and are excluded from Git. The local database, real environment files, keys, receipts, generated reports, and dependencies are excluded. No GitHub remote or automatic upload is configured.
 
 ## Run locally without Docker
 
@@ -54,8 +54,9 @@ Flyway applies migrations automatically. The backend refuses to start without a 
 ## Docker Compose
 
 ```bash
-cp .env.example .env
-# Fill in DATABASE_PASSWORD and JWT_SECRET; never commit .env.
+touch .env
+# Set DATABASE_USER=subsave, DATABASE_PASSWORD, and JWT_SECRET in .env locally.
+# Environment files are not included in the repository; never commit them.
 docker compose up --build
 ```
 

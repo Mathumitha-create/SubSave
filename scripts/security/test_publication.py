@@ -45,7 +45,7 @@ class PublicationTest(unittest.TestCase):
         )
 
     def test_local_data_and_keys_stay_ignored(self):
-        for name in (".env", "backend/.env", "frontend/.env.local", ".local/jwt-secret",
+        for name in (".env", ".env.example", "backend/.env", "frontend/.env.local", ".local/jwt-secret",
                      ".local/postgres/base/123", "uploads/receipt.pdf", "private.pem"):
             self.assertEqual(0, self.git("check-ignore", name).returncode)
 
@@ -69,12 +69,12 @@ class PublicationTest(unittest.TestCase):
         self.assertNotIn(fake, result.stdout + result.stderr)
         self.assertEqual(0, self.check().returncode)
 
-    def test_example_env_cannot_contain_nonempty_secrets(self):
-        (self.repo / ".env.example").write_text("JWT_SECRET=example-must-not-have-a-value")
-        result = self.check()
+    def test_example_env_is_blocked_even_when_force_staged(self):
+        (self.repo / ".env.example").write_text("JWT_SECRET=\nDATABASE_PASSWORD=\n")
+        self.git("add", "-f", ".env.example")
+        result = self.check("--staged")
         self.assertNotEqual(0, result.returncode)
-        (self.repo / ".env.example").write_text("JWT_SECRET=\nDATABASE_PASSWORD=\nSMTP_PASSWORD=\nSMTP_USER=\n")
-        self.assertEqual(0, self.check().returncode)
+        self.assertIn(".env.example", result.stderr)
 
     def test_symlinks_are_rejected(self):
         (self.repo / "outside.txt").symlink_to(ROOT / ".env.example")

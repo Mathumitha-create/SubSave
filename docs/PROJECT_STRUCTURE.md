@@ -49,7 +49,7 @@ subsave/
 ├── scripts/
 │   ├── security/                 # Scanner, guard regression tests, hook installer
 │   └── dev.sh                    # Start local frontend/backend/database
-├── .env.example                  # Empty secret fields; safe to publish
+├── .env.example                  # Local configuration example; ignored by Git
 ├── compose.yaml
 ├── package.json                  # Project-level development/check commands
 ├── README.md
